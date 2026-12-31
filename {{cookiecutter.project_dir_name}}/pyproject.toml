@@ -18,11 +18,16 @@ dev = [
     "mypy>=2.4.0",
     "requests>=2.32.0",
     "httpx>=0.27.0",
+    "pytest-cov>=7.1.0",
 ]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 norecursedirs = ["data", ".git", ".github"]
+addopts = "--cov=app --cov-report=term-missing"
+
+[tool.coverage.report]
+fail_under = 95
 
 [tool.hatch.build.targets.wheel]
 packages = ["app"]
