@@ -1,9 +1,9 @@
 name: CI
 on:
   push:
-    branches: [ main ]
+    branches: [ main, uv-python3.12 ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, uv-python3.12 ]
 
   workflow_dispatch:
 
