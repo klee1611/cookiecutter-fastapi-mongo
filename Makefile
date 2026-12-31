@@ -2,8 +2,7 @@
 
 test-server-code:
 	@cookiecutter . --no-input
-	@cd demo-project && make test || true
-	@rm -rf demo-project || true
+	@(cd demo-project && make test); status=$$?; rm -rf demo-project || true; exit $$status
 
 test-dev-run:
 	@cookiecutter . --no-input
