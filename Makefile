@@ -2,8 +2,10 @@
 
 test-server-code:
 	@cookiecutter . --no-input
-	@cd demo-project && make test && poetry env remove python3 || true
-	@rm -rf demo-project || true
+	@(cd demo-project && make test); status=$$?; \
+	(cd demo-project && poetry env remove python3) || true; \
+	rm -rf demo-project || true; \
+	exit $$status
 
 test-dev-run:
 	@cookiecutter . --no-input
